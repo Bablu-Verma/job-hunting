@@ -1,6 +1,5 @@
 const pLimit = require("p-limit").default;
 
-const { filterJobs } = require("../helpers/helpers.js");
 const { scrapers } = require("../scrapers/scrapers.js");
 const { withTimeout, retry, deduplicateJobs } = require("../utils/utils.js");
 
@@ -61,24 +60,23 @@ async function scrapeJobs(input) {
   // 🧹 Deduplicate
   allJobs = deduplicateJobs(allJobs);
 
-  // 🎯 Filter
-  const filteredJobs = filterJobs(allJobs);
-
   const response = {
     success: true,
-    totalJobs: filteredJobs.length,
-    jobs: filteredJobs,
+    totalJobs: allJobs.length,
+    jobs: allJobs,
     meta: {
       scraped: allJobs.length,
       timeTaken: `${Date.now() - startTime}ms`,
     },
   };
 
-  // 💾 Cache save
-  cache.set(cacheKey, {
-    data: response,
-    timestamp: Date.now(),
-  });
+  // // 💾 Cache save
+  // cache.set(cacheKey, {
+  //   data: response,
+  //   timestamp: Date.now(),
+  // });
+
+  // console.log(response);
 
   return response;
 }

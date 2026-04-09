@@ -1,72 +1,3 @@
-// const { createPage, randomDelayBrowser } = require("../utils/browser.js");
-
-// class LinkedInScraper {
-//   async scrape({ jobTitle, location }) {
-//     const page = await createPage();
-
-//     try {
-//       const url = `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(jobTitle)}&location=${encodeURIComponent(location)}&geoId=&trk=public_jobs_jobs-search-bar_search-submit`;
-
-//       console.log("🌐 Opening LinkedIn:", url);
-
-//       await page.goto(url, {
-//         waitUntil: "domcontentloaded",
-//         timeout: 30000,
-//       });
-
-//       await randomDelayBrowser(3000, 5000);
-
-//       // Scroll to load jobs
-//       for (let i = 0; i < 5; i++) {
-//         await page.evaluate(() => window.scrollBy(0, window.innerHeight));
-//         await randomDelayBrowser(1500, 2500);
-//       }
-
-//       // Extract jobs
-//       const jobs = await page.evaluate(() => {
-//         const jobCards = document.querySelectorAll(".base-card");
-
-//         return Array.from(jobCards).map((card) => {
-//           const title = card.querySelector(
-//             ".base-search-card__title",
-//           )?.innerText;
-//           const company = card.querySelector(
-//             ".base-search-card__subtitle",
-//           )?.innerText;
-//           const location = card.querySelector(
-//             ".job-search-card__location",
-//           )?.innerText;
-//           const link = card.querySelector("a")?.href;
-//           const date = card.querySelector("time")?.getAttribute("datetime");
-
-//           return {
-//             title,
-//             company,
-//             location,
-//             experience: "Not specified",
-
-//             applyLink: link,
-//             source: "LinkedIn",
-//             postedDate: date,
-//           };
-//         });
-//       });
-
-//       console.log(`🔗 LinkedIn: ${jobs.length} jobs scraped`);
-
-//       await page.close();
-
-//       return jobs.filter((job) => job.title && job.company);
-//     } catch (error) {
-//       console.error("❌ LinkedIn Error:", error.message);
-//       await page.close();
-//       return [];
-//     }
-//   }
-// }
-
-// module.exports = LinkedInScraper;
-
 const { createPage, randomDelayBrowser } = require("../utils/browser.js");
 
 class LinkedInScraper {
@@ -76,90 +7,72 @@ class LinkedInScraper {
     try {
       console.log("🌐 Opening LinkedIn Jobs");
 
-      await page.goto("https://www.linkedin.com/jobs/search", {
-        waitUntil: "domcontentloaded",
-        timeout: 30000,
-      });
+      const querytitle = jobTitle.toLowerCase().replace(/\s+/g, "-");
+      const querylocation = location.toLowerCase().replace(/\s+/g, "-");
 
-      await randomDelayBrowser(3000, 5000);
+      const url = `https://www.linkedin.com/jobs/${querytitle}-jobs-${querylocation}?position=1&pageNum=0`;
 
-      const btn = await page.$('button[aria-label="Dismiss"]');
-      if (btn) {
-        await btn.click();
-        console.log("❌ Popup closed");
+      // 🔍 SEARCH URL
+      await page.goto(url);
+
+      await randomDelayBrowser(2000, 4000);
+
+      const closeBtn = await page.$('button[aria-label="Dismiss"]');
+
+      if (closeBtn) {
+        console.log("🛑 Closing LinkedIn popup...");
+        await closeBtn.click();
+
+        await randomDelayBrowser(2000, 4000);
       }
 
-      // 🔍 Find search inputs (stable selectors)
-      const keywordInput = await page.waitForSelector(
-        'input[placeholder="Title, skill, or company"]',
-        { timeout: 10000 },
-      );
-
-      const locationInput = await page.waitForSelector(
-        'input[placeholder="City, state, or zip code"]',
-        { timeout: 10000 },
-      );
-
-      // 🧹 Clear fields
-      await keywordInput.click({ clickCount: 3 });
-      await keywordInput.press("Backspace");
-
-      await locationInput.click({ clickCount: 3 });
-      await locationInput.press("Backspace");
-
-      // ✍️ Type values
-      await keywordInput.type(jobTitle, { delay: 100 });
-      await locationInput.type(location, { delay: 100 });
-
-      await randomDelayBrowser(1000, 2000);
-
-      // ⏎ Press Enter
-      await page.keyboard.press("Enter");
-
-      // Wait for results
-      await page.waitForSelector(".base-card", { timeout: 15000 });
-
-      // Scroll
-      for (let i = 0; i < 5; i++) {
+      // 🔽 Scroll to load jobs
+      for (let i = 0; i < 6; i++) {
         await page.evaluate(() => window.scrollBy(0, window.innerHeight));
         await randomDelayBrowser(1500, 2500);
       }
 
-      // Extract jobs
+      // 🧠 Extract jobs
       const jobs = await page.evaluate(() => {
-        const jobCards = document.querySelectorAll(".base-card");
+        const cards = document.querySelectorAll(".base-search-card");
 
-        return Array.from(jobCards).map((card) => {
-          const title = card.querySelector(
-            ".base-search-card__title",
-          )?.innerText;
-          const company = card.querySelector(
-            ".base-search-card__subtitle",
-          )?.innerText;
-          const location = card.querySelector(
-            ".job-search-card__location",
-          )?.innerText;
-          const link = card.querySelector("a")?.href;
-          const date = card.querySelector("time")?.getAttribute("datetime");
+        return Array.from(cards).map((card) => {
+          const title = card
+            .querySelector(".base-search-card__title")
+            ?.innerText?.trim();
+
+          const company = card
+            .querySelector(".base-search-card__subtitle a")
+            ?.innerText?.trim();
+
+          const location = card
+            .querySelector(".job-search-card__location")
+            ?.innerText?.trim();
+
+          const link = card.querySelector("a.base-card__full-link")?.href;
+
+          const postedDate = card
+            .querySelector("time")
+            ?.getAttribute("datetime");
 
           return {
             title,
             company,
             location,
-            experience: "Not specified",
-
             applyLink: link,
             source: "LinkedIn",
-            postedDate: date,
+            postedDate: postedDate || "Not specified",
           };
         });
       });
 
-      console.log(`🔗 LinkedIn: ${jobs.length} jobs scraped`);
+      // console.log(`🔗 LinkedIn: ${jobs.length} jobs scraped`);
 
       await page.close();
 
-      return jobs.filter((job) => job.title && job.company);
+      // console.log(jobs);
+
+      return jobs;
     } catch (error) {
       console.error("❌ LinkedIn Error:", error.message);
       await page.close();

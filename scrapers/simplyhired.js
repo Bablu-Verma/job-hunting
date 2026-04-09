@@ -68,11 +68,11 @@ class SimplyHiredScraper {
         });
       });
 
-      console.log(`🟢 SimplyHired: ${jobs.length} jobs scraped`);
+      // console.log(`🟢 SimplyHired: ${jobs.length} jobs scraped`);
 
       await page.close();
 
-      return jobs.filter((job) => job.title && job.company);
+      return jobs;
     } catch (error) {
       console.error("❌ SimplyHired Error:", error.message);
       await page.close();

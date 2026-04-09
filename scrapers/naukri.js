@@ -1,7 +1,7 @@
 const { createPage, randomDelayBrowser } = require("../utils/browser");
 
 class NaukriScraper {
-  async scrape({ jobTitle, location, experience }) {
+  async scrape({ jobTitle, location, min_experience, max_experience }) {
     const page = await createPage();
 
     try {
@@ -10,7 +10,7 @@ class NaukriScraper {
         .replace(
           /\s+/g,
           "-",
-        )}-jobs-in-${location.toLowerCase()}?k=${encodeURIComponent(jobTitle)}&l=${encodeURIComponent(location)}&experience=${experience}`;
+        )}-jobs-in-${location.toLowerCase()}?k=${encodeURIComponent(jobTitle)}&l=${encodeURIComponent(location)}&experience=${min_experience}`;
 
       console.log("🌐 Opening Naukri:", url);
 
@@ -53,11 +53,11 @@ class NaukriScraper {
         });
       });
 
-      console.log(`🟣 Naukri: ${jobs.length} jobs scraped`);
+      // console.log(`🟣 Naukri: ${jobs.length} jobs scraped`);
 
       await page.close();
 
-      return jobs.filter((job) => job.title && job.company);
+      return jobs;
     } catch (error) {
       console.error("❌ Naukri Error:", error.message);
       await page.close();

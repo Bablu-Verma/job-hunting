@@ -57,13 +57,13 @@ class IndeedScraper {
         });
       });
 
-      console.log(`🟦 Indeed: ${jobs.length} jobs scraped`);
+      // console.log(`🟦 Indeed: ${jobs.length} jobs scraped`);
 
       await page.close();
 
-      console.log(jobs);
+      // console.log(jobs);
 
-      return jobs.filter((job) => job.title && job.company);
+      return jobs;
     } catch (error) {
       console.error("❌ Indeed Error:", error.message);
       await page.close();

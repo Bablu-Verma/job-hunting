@@ -7,21 +7,6 @@ const jobSchema = z.object({
   experience: z.number().optional(),
 });
 
-function filterJobs(jobs) {
-  return jobs.map((job) => ({
-    jobTitle: job.title,
-    company: job.company,
-    location: job.location,
-    experience: job.experience,
-
-    applyLink: job.applyLink,
-    siteName: job.source,
-    postedDate: job.postedDate,
-    salary: job.salary ?? "Not disclosed",
-  }));
-}
-
 module.exports = {
-  filterJobs,
   jobSchema,
 };
