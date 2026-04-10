@@ -68,7 +68,7 @@ class FounditScraper {
             experience,
             applyLink: link,
             source: "Foundit",
-            postedDate: postedDate || "Not specified",
+            posted_date: postedDate || "Not specified",
             tags,
           };
         });

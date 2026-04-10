@@ -59,7 +59,7 @@ class SimplyHiredScraper {
             company,
             location,
             experience: "Not specified",
-            skills: title, // fallback
+            skills: [], // fallback
             applyLink: link ? `https://www.simplyhired.co.in${link}` : null,
             source: "SimplyHired",
             postedDate: "Not specified",

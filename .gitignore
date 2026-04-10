@@ -1,8 +1,13 @@
-# Dependency directories
+# =========================
+# Dependencies
+# =========================
 node_modules/
-jspm_packages/
+server/node_modules/
+client/node_modules/
 
+# =========================
 # Logs
+# =========================
 logs/
 *.log
 npm-debug.log*
@@ -10,82 +15,101 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Runtime data
+# =========================
+# Runtime files
+# =========================
 pids/
 *.pid
 *.seed
 *.pid.lock
 
-# Coverage directory used by tools like istanbul
+# =========================
+# Environment variables
+# =========================
+.env
+.env.*
+server/.env
+server/.env.*
+client/.env
+client/.env.*
+
+!.env.example
+
+# =========================
+# Build outputs
+# =========================
+server/dist/
+server/build/
+server/out/
+
+client/dist/
+client/build/
+client/out/
+
+# Next.js
+.next/
+
+# =========================
+# Coverage
+# =========================
 coverage/
 *.lcov
 
-# Build outputs
-dist/
-build/
-out/
-
-# Optional npm cache directory
+# =========================
+# Cache files
+# =========================
 .npm
-
-# Optional eslint cache
 .eslintcache
+.cache/
+.parcel-cache/
 
-# dotenv environment variables file
-.env
-.env.*
-!.env.example
+# =========================
+# Package lock files (optional)
+# =========================
+# Uncomment if you DON'T want to track them
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
 
-package-lock.json
-
+# =========================
 # OS files
+# =========================
 .DS_Store
 Thumbs.db
 
-# IDE/editor directories and files
+# =========================
+# IDE / Editor
+# =========================
 .vscode/
 .idea/
 *.swp
 *.swo
 
-# Parcel-bundler cache
-.cache/
-.parcel-cache/
-
-# Next.js build output
-.next/
-
-# Nuxt.js build output
+# =========================
+# Framework-specific
+# =========================
 .nuxt/
-
-# Gatsby files
-.cache/
-public/
-
-# Vuepress build output
 .vuepress/dist
-
-# Serverless directories
 .serverless/
-
-# Firebase cache
 .firebase/
 
-# TypeScript files
+# =========================
+# TypeScript
+# =========================
 *.tsbuildinfo
 
-# Optional REPL history
-.node_repl_history
-
-# Temporary folders
+# =========================
+# Temporary files
+# =========================
 tmp/
 temp/
 
-# Yarn 2+
+# =========================
+# Yarn (Berry)
+# =========================
 .yarn/*
 !.yarn/cache
 !.yarn/releases
 !.yarn/plugins
 !.yarn/sdks
-!.yarn/versions
 !.yarn/versions

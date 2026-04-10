@@ -62,10 +62,10 @@ class HiristScraper {
 
           return {
             title,
-            company: "Not specified", // ❗ Hirist list page me nahi deta
+            company: "Not specified",
             location,
             experience,
-            skills,
+            skills: skills || [],
             applyLink: link,
             source: "Hirist",
             postedDate: postedDate || "Not specified",

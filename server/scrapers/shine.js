@@ -63,7 +63,7 @@ class ShineScraper {
             company,
             location,
             experience,
-            skills,
+            skills: skills || [],
             applyLink: link,
             source: "Shine",
             postedDate: postedDate || "Not specified",
